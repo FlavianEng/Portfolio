@@ -1,0 +1,22 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  tags: string[];
+  slug: string;
+  image?: string;
+  liveUrl?: string;
+}
+
+const { title, description, tags, slug, image, liveUrl } = Astro.props;
+---
+
+<article>
+  {image && <img src={image} alt={title} />}
+  <h2><a href={`/projects/${slug}`}>{title}</a></h2>
+  <p>{description}</p>
+  <ul>
+    {tags.map((tag) => <li>{tag}</li>)}
+  </ul>
+  {liveUrl && <a href={liveUrl} target="_blank" rel="noopener noreferrer">Live →</a>}
+</article>
