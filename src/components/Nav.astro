@@ -1,24 +1,20 @@
 ---
-const links = [
-  { href: '/', label: 'Home' },
-  { href: '/about', label: 'About' },
-  { href: '/projects', label: 'Projects' },
-  { href: '/services', label: 'Services' },
-  { href: '/contact', label: 'Contact' },
-];
-
-const currentPath = Astro.url.pathname;
+import ProfilePill from './ProfilePill.astro';
+import ContactPill from './ContactPill.astro';
 ---
 
-<nav>
-  <a href="/" class="nav-logo">YourName</a>
-  <ul>
-    {links.map(({ href, label }) => (
-      <li>
-        <a href={href} class={currentPath === href ? 'active' : ''}>
-          {label}
-        </a>
-      </li>
-    ))}
-  </ul>
+<nav class="flex justify-between items-center mb-10">
+  <ProfilePill />
+  <span class="inline-flex shrink-0 w-5 h-5 items-center justify-center overflow-hidden" aria-hidden="true">
+    <img
+      src="/images/star_symbol.svg"
+      alt=""
+      width="20"
+      height="20"
+      class="w-full h-full object-contain block"
+      loading="lazy"
+      fetchpriority="low"
+    />
+  </span>
+  <ContactPill />
 </nav>
